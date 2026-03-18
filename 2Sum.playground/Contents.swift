@@ -33,41 +33,54 @@ import UIKit
 
 // Implementation using brute force
 
-func twoSumUsingBruteForce (_ nums: [Int], _ target: Int) -> [Int] {
+func twoSumBruteForce(_ nums: [Int], _ target: Int) -> [Int] {
+    // Outer loop: Pick first number
+    for i in 0..<nums.count {
         
-        for i in 0..<nums.count {
-            for j in i+1..<nums.count {
-                if nums[i] + nums[j] == target {
-                    return [i, j]
-                }
+        // Inner loop: Pick second number (starting after i)
+        for j in (i + 1)..<nums.count {
+            
+            // Check if they sum to target
+            if nums[i] + nums[j] == target {
+                return [i, j]  // Found it!
             }
         }
-        return []
+    }
+    
+    return []  // No solution found
 }
 
-print("Two Sum solution using BruteForce is: \(twoSumUsingBruteForce([2,7,11,15], 9))")
-// Time complexity is O(n2)
+print("Two Sum solution using BruteForce is: \(twoSumBruteForce([2,7,11,15], 9))")
+// Time complexity is O(n2) => Array of n elements: Check n(n-1)/2 pairs → O(n²)
 // Space Complexity is O(1)
 
 
 // Implementation using Hash map/dictionary
 
 func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
+    // Dictionary to store: [number : its index]
+    var numToIndex = [Int: Int]()
     
-    // Take a hashmap which stores the number and its index
-    var result = [Int: Int]()
-    
-    for(index, num) in nums.enumerated() {
+    // Go through each number once
+    for (index, num) in nums.enumerated() {
+        
+        // What number would complete the sum?
         let complement = target - num
-        if let complementIndex = result[complement] {
+        
+        // Have we seen that number before?
+        if let complementIndex = numToIndex[complement] {
+            // Yes! Return the stored index and current index
             return [complementIndex, index]
         }
-        result[num] = index
+        
+        // No? Store this number for future reference
+        numToIndex[num] = index
     }
-    return []
+    
+    return []  // No solution (shouldn't happen per problem constraints)
 }
 
 print("Two Sum solution using Hashmap is: \(twoSum([2,7,11,15], 9))")
-// Time complexity is O(n)
+// Time complexity is O(n) => Hash map lookup is O(1) on average n elements × O(1) lookup = O(n)
 // Space Complexity is O(n)
 // We traded space for speed!
